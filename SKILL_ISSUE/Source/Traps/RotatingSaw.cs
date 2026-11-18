@@ -86,43 +86,62 @@ namespace SKILL_ISSUE.Traps
 
         public override void Draw(SpriteBatch spriteBatch, Texture2D pixel)
         {
-            Vector2 center = new Vector2(
-                HazardBounds.X + HazardBounds.Width / 2,
-                HazardBounds.Y + HazardBounds.Height / 2
-            );
-
-            spriteBatch.Draw(
-                pixel,
-                HazardBounds,
-                new Color(80, 80, 80)
-            );
-
-            int bladeCount = 8;
-            for (int i = 0; i < bladeCount; i++)
+            if (SawTexture != null)
             {
-                float angle = _rotation + (i * (float)System.Math.PI * 2 / bladeCount);
-                Vector2 bladeEnd = center + new Vector2(
-                    (float)System.Math.Cos(angle) * _radius,
-                    (float)System.Math.Sin(angle) * _radius
+                // Use generated saw texture with rotation
+                spriteBatch.Draw(
+                    SawTexture,
+                    _currentPosition,
+                    null,
+                    Color.White,
+                    _rotation,
+                    new Vector2(SawTexture.Width / 2, SawTexture.Height / 2),
+                    (float)(_radius * 2) / SawTexture.Width,
+                    SpriteEffects.None,
+                    0f
                 );
-
-                Rectangle blade = new Rectangle(
-                    (int)bladeEnd.X - 1,
-                    (int)bladeEnd.Y - 1,
-                    3,
-                    3
-                );
-
-                spriteBatch.Draw(pixel, blade, new Color(200, 200, 200));
             }
+            else
+            {
+                // Fallback to procedural draw
+                Vector2 center = new Vector2(
+                    HazardBounds.X + HazardBounds.Width / 2,
+                    HazardBounds.Y + HazardBounds.Height / 2
+                );
 
-            Rectangle centerDot = new Rectangle(
-                (int)center.X - 3,
-                (int)center.Y - 3,
-                6,
-                6
-            );
-            spriteBatch.Draw(pixel, centerDot, new Color(60, 60, 60));
+                spriteBatch.Draw(
+                    pixel,
+                    HazardBounds,
+                    new Color(80, 80, 80)
+                );
+
+                int bladeCount = 8;
+                for (int i = 0; i < bladeCount; i++)
+                {
+                    float angle = _rotation + (i * (float)System.Math.PI * 2 / bladeCount);
+                    Vector2 bladeEnd = center + new Vector2(
+                        (float)System.Math.Cos(angle) * _radius,
+                        (float)System.Math.Sin(angle) * _radius
+                    );
+
+                    Rectangle blade = new Rectangle(
+                        (int)bladeEnd.X - 1,
+                        (int)bladeEnd.Y - 1,
+                        3,
+                        3
+                    );
+
+                    spriteBatch.Draw(pixel, blade, new Color(200, 200, 200));
+                }
+
+                Rectangle centerDot = new Rectangle(
+                    (int)center.X - 3,
+                    (int)center.Y - 3,
+                    6,
+                    6
+                );
+                spriteBatch.Draw(pixel, centerDot, new Color(40, 40, 40));
+            }
         }
 
         public override void Reset()

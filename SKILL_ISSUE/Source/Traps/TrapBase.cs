@@ -20,6 +20,13 @@ namespace SKILL_ISSUE.Traps
 
         protected float _stateTimer;
 
+        // Static textures shared by all traps (set by Game1)
+        public static Texture2D SpikeTexture { get; set; }
+        public static Texture2D SawTexture { get; set; }
+        public static Texture2D BaitTexture { get; set; }
+        public static Texture2D FallingBlockTexture { get; set; }
+        public static Texture2D ExitTexture { get; set; }
+
         protected TrapBase(Rectangle triggerBounds)
         {
             TriggerBounds = triggerBounds;

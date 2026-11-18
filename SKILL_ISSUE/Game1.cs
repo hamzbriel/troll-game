@@ -44,9 +44,15 @@ namespace SKILL_ISSUE
         private PauseMenu _pauseMenu;
         private LevelCompleteScreen _levelCompleteScreen;
 
-        // Temporary placeholder visuals
+        // Textures
         private Texture2D _placeholderPixel;
-        private SpriteFont _debugFont;
+        private Texture2D _playerTexture;
+        private Texture2D _platformTexture;
+        private Texture2D _spikeTexture;
+        private Texture2D _sawTexture;
+        private Texture2D _exitTexture;
+        private Texture2D _baitTexture;
+        private Texture2D _fallingBlockTexture;
 
         public Game1()
         {
@@ -141,6 +147,22 @@ namespace SKILL_ISSUE
 
             _placeholderPixel = new Texture2D(GraphicsDevice, 1, 1);
             _placeholderPixel.SetData(new[] { Color.White });
+
+            // Generate procedural textures
+            _playerTexture = TextureGenerator.CreatePlayerTexture(GraphicsDevice);
+            _platformTexture = TextureGenerator.CreatePlatformTexture(GraphicsDevice, 80, 20);
+            _spikeTexture = TextureGenerator.CreateSpikeTexture(GraphicsDevice, 80, 10);
+            _sawTexture = TextureGenerator.CreateSawTexture(GraphicsDevice, 14);
+            _exitTexture = TextureGenerator.CreateExitTexture(GraphicsDevice, 40, 60);
+            _baitTexture = TextureGenerator.CreateBaitTexture(GraphicsDevice, 12);
+            _fallingBlockTexture = TextureGenerator.CreateFallingBlockTexture(GraphicsDevice, 40);
+
+            // Set trap textures (static shared resources)
+            TrapBase.SpikeTexture = _spikeTexture;
+            TrapBase.SawTexture = _sawTexture;
+            TrapBase.BaitTexture = _baitTexture;
+            TrapBase.FallingBlockTexture = _fallingBlockTexture;
+            TrapBase.ExitTexture = _exitTexture;
         }
 
         protected override void Update(GameTime gameTime)
@@ -625,39 +647,46 @@ namespace SKILL_ISSUE
             if (_currentLevel == null)
                 return;
 
-            // Draw platforms
+            // Draw platforms using generated texture
             foreach (var platform in _currentLevel.Platforms)
             {
                 Rectangle rect = new Rectangle(platform.X, platform.Y, platform.Width, platform.Height);
-                Color platformColor = new Color(100, 80, 70);
 
-                // Different colors for walls vs floors
-                if (platform.Width < 50)
-                    platformColor = new Color(40, 25, 50); // Walls
-                else if (platform.Height > 50)
-                    platformColor = new Color(60, 40, 70); // Floor
+                // Tile the platform texture
+                int tilesX = (platform.Width + 79) / 80;
+                int tilesY = (platform.Height + 19) / 20;
 
-                _spriteBatch.Draw(_placeholderPixel, rect, platformColor);
+                for (int ty = 0; ty < tilesY; ty++)
+                {
+                    for (int tx = 0; tx < tilesX; tx++)
+                    {
+                        Rectangle tileRect = new Rectangle(
+                            platform.X + tx * 80,
+                            platform.Y + ty * 20,
+                            System.Math.Min(80, platform.Width - tx * 80),
+                            System.Math.Min(20, platform.Height - ty * 20)
+                        );
+
+                        Rectangle sourceRect = new Rectangle(
+                            0, 0,
+                            System.Math.Min(80, platform.Width - tx * 80),
+                            System.Math.Min(20, platform.Height - ty * 20)
+                        );
+
+                        _spriteBatch.Draw(_platformTexture, tileRect, sourceRect, Color.White);
+                    }
+                }
             }
 
-            // Draw hazard zones (semi-transparent red)
+            // Draw hazard zones (darker, menacing)
             foreach (var hazard in _currentLevel.Hazards)
             {
                 Rectangle rect = new Rectangle(hazard.X, hazard.Y, hazard.Width, hazard.Height);
-                _spriteBatch.Draw(_placeholderPixel, rect, new Color(220, 50, 80, 80));
+                _spriteBatch.Draw(_placeholderPixel, rect, new Color(33, 26, 43, 120));
             }
 
-            // Draw exit (bright crimson)
-            _spriteBatch.Draw(_placeholderPixel, _exitBounds, new Color(220, 50, 80));
-
-            // Exit inner frame
-            Rectangle exitFrame = new Rectangle(
-                _exitBounds.X + 8,
-                _exitBounds.Y + 8,
-                _exitBounds.Width - 16,
-                _exitBounds.Height - 16
-            );
-            _spriteBatch.Draw(_placeholderPixel, exitFrame, new Color(40, 20, 30));
+            // Draw exit using generated texture
+            _spriteBatch.Draw(_exitTexture, _exitBounds, Color.White);
         }
 
         private void DrawTraps()
@@ -671,7 +700,7 @@ namespace SKILL_ISSUE
         private void DrawPlayer()
         {
             if (_player.IsDead)
-                return; // Don't draw dead player
+                return;
 
             Rectangle playerRect = new Rectangle(
                 (int)_player.Position.X,
@@ -680,11 +709,9 @@ namespace SKILL_ISSUE
                 GameConfig.PlayerHeight
             );
 
-            // Color based on state with alpha for fade-in
-            Color playerColor = _player.IsGrounded ? Color.White : new Color(255, 255, 200);
-            playerColor *= _respawnAlpha;
-
-            _spriteBatch.Draw(_placeholderPixel, playerRect, playerColor);
+            // Use generated player texture with respawn fade
+            Color tint = Color.White * _respawnAlpha;
+            _spriteBatch.Draw(_playerTexture, playerRect, tint);
         }
 
         private void DrawDeathCounter()

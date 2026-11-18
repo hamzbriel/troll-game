@@ -102,7 +102,6 @@ namespace SKILL_ISSUE.Traps
         {
             Color baseColor = new Color(60, 60, 60);
             Color warningColor = new Color(255, 200, 0);
-            Color spikeColor = new Color(180, 180, 180);
 
             spriteBatch.Draw(
                 pixel,
@@ -110,7 +109,7 @@ namespace SKILL_ISSUE.Traps
                 State == TrapState.Warning ? warningColor : baseColor
             );
 
-            if (_spikeHeight > 0)
+            if (_spikeHeight > 0 && SpikeTexture != null)
             {
                 Rectangle spikeRect = new Rectangle(
                     _basePosition.X,
@@ -119,11 +118,36 @@ namespace SKILL_ISSUE.Traps
                     (int)_spikeHeight
                 );
 
-                spriteBatch.Draw(
-                    pixel,
-                    spikeRect,
-                    spikeColor
+                // Tile the spike texture horizontally
+                int tilesX = (_basePosition.Width + 79) / 80;
+                for (int tx = 0; tx < tilesX; tx++)
+                {
+                    Rectangle tileRect = new Rectangle(
+                        _basePosition.X + tx * 80,
+                        _basePosition.Y - (int)_spikeHeight,
+                        System.Math.Min(80, _basePosition.Width - tx * 80),
+                        (int)_spikeHeight
+                    );
+
+                    Rectangle sourceRect = new Rectangle(
+                        0, 0,
+                        System.Math.Min(80, _basePosition.Width - tx * 80),
+                        System.Math.Min(10, (int)_spikeHeight)
+                    );
+
+                    spriteBatch.Draw(SpikeTexture, tileRect, sourceRect, Color.White);
+                }
+            }
+            else if (_spikeHeight > 0)
+            {
+                // Fallback
+                Rectangle spikeRect = new Rectangle(
+                    _basePosition.X,
+                    _basePosition.Y - (int)_spikeHeight,
+                    _basePosition.Width,
+                    (int)_spikeHeight
                 );
+                spriteBatch.Draw(pixel, spikeRect, new Color(180, 180, 180));
             }
         }
 

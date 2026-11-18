@@ -56,11 +56,6 @@ namespace SKILL_ISSUE.Traps
                 return;
 
             float pulse = (float)System.Math.Sin(_pulseTimer * System.Math.PI * 2) * 0.3f + 0.7f;
-            Color baitColor = new Color(
-                (byte)(255 * pulse),
-                (byte)(220 * pulse),
-                (byte)(0)
-            );
 
             Rectangle baitRect = new Rectangle(
                 (int)_position.X,
@@ -69,17 +64,21 @@ namespace SKILL_ISSUE.Traps
                 _size
             );
 
-            spriteBatch.Draw(pixel, baitRect, baitColor);
-
-            int innerSize = _size - 4;
-            Rectangle innerRect = new Rectangle(
-                (int)_position.X + 2,
-                (int)_position.Y + 2,
-                innerSize,
-                innerSize
-            );
-
-            spriteBatch.Draw(pixel, innerRect, new Color(255, 255, 200));
+            if (BaitTexture != null)
+            {
+                Color tint = Color.White * pulse;
+                spriteBatch.Draw(BaitTexture, baitRect, tint);
+            }
+            else
+            {
+                // Fallback
+                Color baitColor = new Color(
+                    (byte)(242 * pulse),
+                    (byte)(196 * pulse),
+                    (byte)(92 * pulse)
+                );
+                spriteBatch.Draw(pixel, baitRect, baitColor);
+            }
         }
 
         public override void Reset()

@@ -98,16 +98,45 @@ namespace SKILL_ISSUE.Traps
                 blockColor = new Color(80, 80, 80);
             }
 
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(
-                    (int)_currentPosition.X,
-                    (int)_currentPosition.Y,
-                    _blockWidth,
-                    _blockHeight
-                ),
-                blockColor
+            Rectangle blockRect = new Rectangle(
+                (int)_currentPosition.X,
+                (int)_currentPosition.Y,
+                _blockWidth,
+                _blockHeight
             );
+
+            if (FallingBlockTexture != null && State != TrapState.Warning)
+            {
+                // Tile the texture if block is larger than texture
+                int tilesX = (_blockWidth + 39) / 40;
+                int tilesY = (_blockHeight + 39) / 40;
+
+                for (int ty = 0; ty < tilesY; ty++)
+                {
+                    for (int tx = 0; tx < tilesX; tx++)
+                    {
+                        Rectangle tileRect = new Rectangle(
+                            (int)_currentPosition.X + tx * 40,
+                            (int)_currentPosition.Y + ty * 40,
+                            System.Math.Min(40, _blockWidth - tx * 40),
+                            System.Math.Min(40, _blockHeight - ty * 40)
+                        );
+
+                        Rectangle sourceRect = new Rectangle(
+                            0, 0,
+                            System.Math.Min(40, _blockWidth - tx * 40),
+                            System.Math.Min(40, _blockHeight - ty * 40)
+                        );
+
+                        spriteBatch.Draw(FallingBlockTexture, tileRect, sourceRect, Color.White);
+                    }
+                }
+            }
+            else
+            {
+                // Fallback or warning blink
+                spriteBatch.Draw(pixel, blockRect, blockColor);
+            }
         }
 
         public override void Reset()
