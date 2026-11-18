@@ -1,0 +1,42 @@
+{
+  "id": "W2_L3",
+  "name": "The Door Is a Liar",
+  "spawnPosition": { "x": 100, "y": 430 },
+  "exitBounds": { "x": 860, "y": 300, "width": 40, "height": 60 },
+  "platforms": [
+    { "x": 0, "y": 460, "width": 300, "height": 80 },
+    { "x": 400, "y": 460, "width": 200, "height": 80 },
+    { "x": 700, "y": 460, "width": 260, "height": 80 },
+    { "x": 0, "y": 0, "width": 40, "height": 540 },
+    { "x": 920, "y": 0, "width": 40, "height": 540 },
+    { "x": 320, "y": 375, "width": 120, "height": 20 },
+    { "x": 480, "y": 290, "width": 140, "height": 20 },
+    { "x": 760, "y": 360, "width": 140, "height": 20 }
+  ],
+  "hazards": [
+    { "x": 0, "y": 480, "width": 960, "height": 100 }
+  ],
+  "traps": [
+    {
+      "type": "FakeExit",
+      "parameters": {
+        "bounds": { "x": 500, "y": 230, "width": 30, "height": 60 },
+        "teleportDestination": { "x": 100, "y": 430 }
+      }
+    },
+    {
+      "type": "HiddenSpikes",
+      "parameters": {
+        "triggerBounds": { "x": 640, "y": 400, "width": 60, "height": 60 },
+        "spikeBase": { "x": 640, "y": 460, "width": 60, "height": 10 }
+      }
+    },
+    {
+      "type": "BaitObject",
+      "parameters": {
+        "position": { "x": 550, "y": 270 },
+        "size": 12
+      }
+    }
+  ]
+}

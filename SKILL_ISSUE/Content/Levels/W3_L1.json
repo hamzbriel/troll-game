@@ -1,0 +1,43 @@
+{
+  "id": "W3_L1",
+  "name": "Keep Moving",
+  "spawnPosition": { "x": 100, "y": 430 },
+  "exitBounds": { "x": 860, "y": 380, "width": 40, "height": 60 },
+  "platforms": [
+    { "x": 0, "y": 460, "width": 220, "height": 80 },
+    { "x": 500, "y": 460, "width": 220, "height": 80 },
+    { "x": 800, "y": 460, "width": 160, "height": 80 },
+    { "x": 0, "y": 0, "width": 40, "height": 540 },
+    { "x": 920, "y": 0, "width": 40, "height": 540 }
+  ],
+  "hazards": [
+    { "x": 0, "y": 480, "width": 960, "height": 100 }
+  ],
+  "traps": [
+    {
+      "type": "MovingPlatform",
+      "parameters": {
+        "startPoint": { "x": 220, "y": 420 },
+        "endPoint": { "x": 400, "y": 420 },
+        "width": 80,
+        "height": 15
+      }
+    },
+    {
+      "type": "MovingPlatform",
+      "parameters": {
+        "startPoint": { "x": 400, "y": 380 },
+        "endPoint": { "x": 500, "y": 380 },
+        "width": 80,
+        "height": 15
+      }
+    },
+    {
+      "type": "HiddenSpikes",
+      "parameters": {
+        "triggerBounds": { "x": 740, "y": 400, "width": 60, "height": 60 },
+        "spikeBase": { "x": 740, "y": 460, "width": 60, "height": 10 }
+      }
+    }
+  ]
+}

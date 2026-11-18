@@ -1,0 +1,51 @@
+{
+  "id": "W4_L3",
+  "name": "The Long Shortcut",
+  "spawnPosition": { "x": 100, "y": 430 },
+  "exitBounds": { "x": 860, "y": 300, "width": 40, "height": 60 },
+  "platforms": [
+    { "x": 0, "y": 460, "width": 240, "height": 80 },
+    { "x": 360, "y": 460, "width": 200, "height": 80 },
+    { "x": 640, "y": 460, "width": 320, "height": 80 },
+    { "x": 0, "y": 0, "width": 40, "height": 540 },
+    { "x": 920, "y": 0, "width": 40, "height": 540 },
+    { "x": 260, "y": 375, "width": 90, "height": 20 },
+    { "x": 400, "y": 290, "width": 140, "height": 20 },
+    { "x": 580, "y": 200, "width": 120, "height": 20 },
+    { "x": 760, "y": 360, "width": 140, "height": 20 }
+  ],
+  "hazards": [
+    { "x": 0, "y": 480, "width": 960, "height": 100 }
+  ],
+  "traps": [
+    {
+      "type": "HiddenSpikes",
+      "parameters": {
+        "triggerBounds": { "x": 420, "y": 400, "width": 60, "height": 60 },
+        "spikeBase": { "x": 420, "y": 460, "width": 60, "height": 10 }
+      }
+    },
+    {
+      "type": "FakePlatform",
+      "parameters": {
+        "bounds": { "x": 560, "y": 375, "width": 80, "height": 20 }
+      }
+    },
+    {
+      "type": "MovingPlatform",
+      "parameters": {
+        "startPoint": { "x": 260, "y": 320 },
+        "endPoint": { "x": 360, "y": 320 },
+        "width": 80,
+        "height": 15
+      }
+    },
+    {
+      "type": "TeleportTrap",
+      "parameters": {
+        "triggerZone": { "x": 600, "y": 180, "width": 80, "height": 40 },
+        "destination": { "x": 100, "y": 430 }
+      }
+    }
+  ]
+}

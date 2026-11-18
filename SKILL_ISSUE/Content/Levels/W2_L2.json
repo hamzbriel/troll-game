@@ -1,0 +1,44 @@
+{
+  "id": "W2_L2",
+  "name": "Don't Look Up",
+  "spawnPosition": { "x": 100, "y": 430 },
+  "exitBounds": { "x": 860, "y": 380, "width": 40, "height": 60 },
+  "platforms": [
+    { "x": 0, "y": 460, "width": 200, "height": 80 },
+    { "x": 280, "y": 460, "width": 160, "height": 80 },
+    { "x": 520, "y": 460, "width": 160, "height": 80 },
+    { "x": 760, "y": 460, "width": 200, "height": 80 },
+    { "x": 0, "y": 0, "width": 40, "height": 540 },
+    { "x": 920, "y": 0, "width": 40, "height": 540 }
+  ],
+  "hazards": [
+    { "x": 0, "y": 480, "width": 960, "height": 100 }
+  ],
+  "traps": [
+    {
+      "type": "FallingBlock",
+      "parameters": {
+        "triggerZone": { "x": 280, "y": 350, "width": 160, "height": 110 },
+        "startPosition": { "x": 320, "y": 80 },
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "type": "FallingBlock",
+      "parameters": {
+        "triggerZone": { "x": 520, "y": 350, "width": 160, "height": 110 },
+        "startPosition": { "x": 560, "y": 80 },
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "type": "DisappearingFloor",
+      "parameters": {
+        "triggerZone": { "x": 200, "y": 300, "width": 60, "height": 160 },
+        "floorBounds": { "x": 200, "y": 460, "width": 80, "height": 20 }
+      }
+    }
+  ]
+}
