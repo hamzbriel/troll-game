@@ -105,6 +105,8 @@ namespace SKILL_ISSUE
         {
             LoadLevel("W1_L1");
             _player = new Player(_spawnPosition);
+            _deathCount = 0; // Reset death counter
+            _respawnAlpha = 1f;
             _gameState = GameState.Playing;
         }
 
@@ -149,20 +151,31 @@ namespace SKILL_ISSUE
             _placeholderPixel.SetData(new[] { Color.White });
 
             // Generate procedural textures
-            _playerTexture = TextureGenerator.CreatePlayerTexture(GraphicsDevice);
-            _platformTexture = TextureGenerator.CreatePlatformTexture(GraphicsDevice, 80, 20);
-            _spikeTexture = TextureGenerator.CreateSpikeTexture(GraphicsDevice, 80, 10);
-            _sawTexture = TextureGenerator.CreateSawTexture(GraphicsDevice, 14);
-            _exitTexture = TextureGenerator.CreateExitTexture(GraphicsDevice, 40, 60);
-            _baitTexture = TextureGenerator.CreateBaitTexture(GraphicsDevice, 12);
-            _fallingBlockTexture = TextureGenerator.CreateFallingBlockTexture(GraphicsDevice, 40);
+            try
+            {
+                _playerTexture = TextureGenerator.CreatePlayerTexture(GraphicsDevice);
+                _platformTexture = TextureGenerator.CreatePlatformTexture(GraphicsDevice, 80, 20);
+                _spikeTexture = TextureGenerator.CreateSpikeTexture(GraphicsDevice, 80, 10);
+                _sawTexture = TextureGenerator.CreateSawTexture(GraphicsDevice, 14);
+                _exitTexture = TextureGenerator.CreateExitTexture(GraphicsDevice, 40, 60);
+                _baitTexture = TextureGenerator.CreateBaitTexture(GraphicsDevice, 12);
+                _fallingBlockTexture = TextureGenerator.CreateFallingBlockTexture(GraphicsDevice, 40);
 
-            // Set trap textures (static shared resources)
-            TrapBase.SpikeTexture = _spikeTexture;
-            TrapBase.SawTexture = _sawTexture;
-            TrapBase.BaitTexture = _baitTexture;
-            TrapBase.FallingBlockTexture = _fallingBlockTexture;
-            TrapBase.ExitTexture = _exitTexture;
+                // Set trap textures (static shared resources)
+                TrapBase.SpikeTexture = _spikeTexture;
+                TrapBase.SawTexture = _sawTexture;
+                TrapBase.BaitTexture = _baitTexture;
+                TrapBase.FallingBlockTexture = _fallingBlockTexture;
+                TrapBase.ExitTexture = _exitTexture;
+            }
+            catch (System.Exception ex)
+            {
+                // Fallback to placeholder if generation fails
+                System.Console.WriteLine($"Texture generation failed: {ex.Message}");
+                _playerTexture = _placeholderPixel;
+                _platformTexture = _placeholderPixel;
+                _exitTexture = _placeholderPixel;
+            }
         }
 
         protected override void Update(GameTime gameTime)
@@ -685,8 +698,20 @@ namespace SKILL_ISSUE
                 _spriteBatch.Draw(_placeholderPixel, rect, new Color(33, 26, 43, 120));
             }
 
-            // Draw exit using generated texture
-            _spriteBatch.Draw(_exitTexture, _exitBounds, Color.White);
+            // Draw exit door
+            Rectangle exitVisual = _exitBounds;
+
+            // Draw exit door frame (cream/bright)
+            _spriteBatch.Draw(_placeholderPixel, exitVisual, new Color(241, 214, 181));
+
+            // Draw door interior (crimson)
+            Rectangle innerDoor = new Rectangle(
+                exitVisual.X + 8,
+                exitVisual.Y + 8,
+                exitVisual.Width - 16,
+                exitVisual.Height - 16
+            );
+            _spriteBatch.Draw(_placeholderPixel, innerDoor, new Color(184, 50, 74));
         }
 
         private void DrawTraps()
